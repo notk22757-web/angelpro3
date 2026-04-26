@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to top, #1a001a, #330033);
+        color: white;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px pink; }
+        to { text-shadow: 0 0 25px red; }
+    }
+
+    .poem {
+        margin-top: 20px;
+        font-size: 1.2rem;
+        opacity: 0;
+        transition: opacity 2s ease;
+        white-space: pre-line;
+    }
+
+    button {
+        padding: 12px 25px;
+        border: none;
+        background: #ff4d6d;
+        color: white;
+        font-size: 1rem;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ff1a4d;
+        transform: scale(1.1);
+    }
+
+    .heart {
+        position: absolute;
+        color: pink;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        from { transform: translateY(100vh); opacity: 1; }
+        to { transform: translateY(-10vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>For My Love 💖</h1>
+    <button onclick="startLove()">Tap Here</button>
+
+    <div class="poem" id="poem">
+Wakhal yamna khallunu, eigonda thajaba thammu.
+
+Eidi keidoungeisu nang-geeni, nang-gi oiduna leikhigani.
+
+Punsigi awa-anungba kaya laklabasu,
+Ei nangi nakongda matam chuppa leigani.
+
+Nangi hakchang-gi awaba amasung shu-nombagi wakhal,
+Loina koknaba cha asi thaklu, eigi nungsibi.
+
+Nangbu eina keidoungeisu thadokloi, nungsiba hengatli,
+Ei nangbu loinaidana nungsijei.
+    </div>
+</div>
+
+<audio id="music" src="elvis.mp3"></audio>
+
+<script>
+function startLove() {
+    document.getElementById("music").play();
+    document.getElementById("poem").style.opacity = 1;
+
+    createHearts();
+}
+
+function createHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (10 + Math.random() * 20) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
